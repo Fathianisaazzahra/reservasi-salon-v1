@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Reservasi Salon</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    color: #5a2a3c;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 16px;
+  }
+  h1 {
+    color: #d6336c;
+  }
+  input,
+  select,
+  button {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #f0a5c0;
+  }
+  button {
+    background: #f783ac;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+    border-radius: 10px;
+    margin-top: 16px;
+  }
+  th {
+    background: #f783ac;
+    color: #fff;
+  }
+  th,
+  td {
+    padding: 8px;
+    border-bottom: 1px solid #fcc2d7;
+    text-align: left;
+  }
+</style>
+
+<h1>🌸 Dashboard Reservasi Salon</h1>
+<p>
+  Login sebagai: <b>{{ session.user }}</b> ({{ session.role }}) |
+  <a href="/logout">Logout</a>
+</p>
+
+{% if session.role == 'admin' %}
+<form method="post" action="/add">
+  <input name="pelanggan" placeholder="Nama pelanggan" required />
+  <select name="layanan">
+    <option>Potong Rambut</option>
+    <option>Creambath</option>
+    <option>Facial</option>
+    <option>Manicure</option>
+    <option>Pedicure</option>
+    <option>Hair Coloring</option>
+  </select>
+  <input name="tanggal" type="date" required />
+  <input name="jam" type="time" required />
+  <button>Reservasi</button>
+</form>
+{% endif %}
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Pelanggan</th>
+    <th>Layanan</th>
+    <th>Tanggal</th>
+    <th>Jam</th>
+    <th>Status</th>
+    {% if session.role == 'admin' %}
+    <th>Aksi</th>
+    {% endif %}
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.pelanggan }}</td>
+    <td>{{ r.layanan }}</td>
+    <td>{{ r.tanggal }}</td>
+    <td>{{ r.jam }}</td>
+    <td>{{ r.status }}</td>
+    {% if session.role == 'admin' %}
+    <td>
+      <form method="post" action="/status/{{ r.id }}" style="display: inline">
+        <select name="status">
+          <option>Menunggu</option>
+          <option>Dikonfirmasi</option>
+          <option>Selesai</option>
+          <option>Batal</option>
+        </select>
+        <button>Ubah</button>
+      </form>
+      <form method="post" action="/delete/{{ r.id }}" style="display: inline">
+        <button>Hapus</button>
+      </form>
+    </td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>

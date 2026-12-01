@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Login</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    color: #5a2a3c;
+    max-width: 360px;
+    margin: 80px auto;
+  }
+  h1 {
+    color: #d6336c;
+  }
+  input,
+  button {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #f0a5c0;
+    margin: 4px 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  button {
+    background: #f783ac;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+<h1>🌸 Login Salon</h1>
+{% for m in get_flashed_messages() %}
+<p style="color: #c92a2a">{{ m }}</p>
+{% endfor %}
+<form method="post">
+  <input name="username" placeholder="Username" required />
+  <input name="password" type="password" placeholder="Password" required />
+  <button>Login</button>
+</form>
